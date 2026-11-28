@@ -1,16 +1,19 @@
 {
-    "version": "0.27.0",
+    "version": "0.28.0",
     "description": "Tray app that checks Windows privacy settings and tells you when one changes back. Fixing settings needs Pro.",
     "homepage": "https://winwatch.app/",
-    "license": "Proprietary",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://winwatch.app/terms"
+    },
     "notes": [
         "Start Mevise WinWatch from the Start menu, under Scoop Apps.",
         "Let Scoop update it: leave WinWatch updates > Check automatically off, and exit WinWatch from its tray icon before 'scoop update winwatch'."
     ],
     "architecture": {
         "64bit": {
-            "url": "https://winwatch.app/downloads/v0.27.0/MeviseWinWatch-standalone.exe#/MeviseWinWatch.exe",
-            "hash": "039263fed10bfc169390246335c67faaac7211e587666424b5bc3ceba9fb073c"
+            "url": "https://winwatch.app/downloads/v0.28.0/MeviseWinWatch-standalone.exe#/MeviseWinWatch.exe",
+            "hash": "7d215ec1f2a3f06cfadf7e15804e6dfa957e0b46c74a38ac7a0f2785ecf64572"
         }
     },
     "bin": "MeviseWinWatch.exe",
