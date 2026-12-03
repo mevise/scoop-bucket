@@ -1,5 +1,5 @@
 {
-    "version": "0.32.0",
+    "version": "0.32.2",
     "description": "Tray app that checks Windows privacy settings and tells you when one changes back. Fixing settings needs Pro.",
     "homepage": "https://winwatch.app/",
     "license": {
@@ -12,8 +12,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://winwatch.app/downloads/v0.32.0/MeviseWinWatch-standalone.exe#/MeviseWinWatch.exe",
-            "hash": "d1bb3cbd20e44b15a84fdb3e7711d8126acb80b3efc01df5dd8481e11ec3faca"
+            "url": "https://winwatch.app/downloads/v0.32.2/MeviseWinWatch-standalone.exe#/MeviseWinWatch.exe",
+            "hash": "631437e7689180f4fd8e70887e8c8dcc066a0c030611d33712859ff400ff7801"
         }
     },
     "bin": "MeviseWinWatch.exe",
