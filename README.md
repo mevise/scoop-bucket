@@ -24,5 +24,7 @@ Privacy: [winwatch.app/privacy](https://winwatch.app/privacy).
 
 ## For maintainers
 
-The manifests are generated in the WinWatch repository (`packaging/scoop/`) after each public release. Copy the new
-`winwatch.json` into `bucket/`. Each manifest has `checkver` and `autoupdate`, so Scoop's own updater can also produce it.
+The **Update WinWatch** workflow checks the public release feed hourly. It checks the publisher's timestamped
+signatures and the standalone download's SHA-256 before publishing a newer version to this bucket.
+Run **Update WinWatch** from the Actions tab to check immediately, or run `pwsh -File scripts/update-winwatch.ps1`
+on Windows to generate and inspect the manifest locally.

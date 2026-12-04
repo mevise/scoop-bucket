@@ -1,0 +1,32 @@
+name: Update WinWatch
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-winwatch
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the Scoop manifest from the signed release feed
+        shell: pwsh
+        run: |
+          ./scripts/update-winwatch.ps1
+          $path = 'bucket/winwatch.json'
+          if (!(git status --porcelain -- $path)) { return }
+
+          $PSNativeCommandUseErrorActionPreference = $true
+          $version = (Get-Content -LiteralPath $path -Raw | ConvertFrom-Json).version
+          git -c 'user.name=github-actions[bot]' -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' `
+            commit -m "Update WinWatch to $version" -- $path
+          git push origin HEAD:refs/heads/main

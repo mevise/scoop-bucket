@@ -1,48 +1,48 @@
 {
-    "version": "0.32.2",
-    "description": "Tray app that checks Windows privacy settings and tells you when one changes back. Fixing settings needs Pro.",
-    "homepage": "https://winwatch.app/",
-    "license": {
-        "identifier": "Proprietary",
-        "url": "https://winwatch.app/terms"
-    },
-    "notes": [
-        "Start Mevise WinWatch from the Start menu, under Scoop Apps.",
-        "Let Scoop update it: leave WinWatch updates > Check automatically off, and exit WinWatch from its tray icon before 'scoop update winwatch'."
-    ],
-    "architecture": {
-        "64bit": {
-            "url": "https://winwatch.app/downloads/v0.32.2/MeviseWinWatch-standalone.exe#/MeviseWinWatch.exe",
-            "hash": "631437e7689180f4fd8e70887e8c8dcc066a0c030611d33712859ff400ff7801"
-        }
-    },
-    "bin": "MeviseWinWatch.exe",
-    "shortcuts": [
-        [
-            "MeviseWinWatch.exe",
-            "Mevise WinWatch",
-            "--dashboard"
-        ]
-    ],
-    "post_uninstall": [
-        "# Remove Start with Windows when it points into this install. An update keeps it.",
-        "if ($cmd -eq 'uninstall') {",
-        "    $run = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
-        "    $value = (Get-ItemProperty -Path $run -ErrorAction SilentlyContinue).MeviseWinWatch",
-        "    if ($value -and $value.Trim('\"').StartsWith(\"$(Split-Path $dir)\\\", [StringComparison]::OrdinalIgnoreCase)) {",
-        "        Remove-ItemProperty -Path $run -Name 'MeviseWinWatch'",
-        "    }",
-        "}"
-    ],
-    "checkver": {
-        "url": "https://winwatch.app/downloads/latest.ps1",
-        "regex": "\"Version\":\"([\\d.]+)\""
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://winwatch.app/downloads/v$version/MeviseWinWatch-standalone.exe#/MeviseWinWatch.exe"
-            }
-        }
+  "version": "0.32.3",
+  "description": "Tray app that checks Windows privacy settings and tells you when one changes back. Fixing settings needs Pro.",
+  "homepage": "https://winwatch.app/",
+  "license": {
+    "identifier": "Proprietary",
+    "url": "https://winwatch.app/terms"
+  },
+  "notes": [
+    "Start Mevise WinWatch from the Start menu, under Scoop Apps.",
+    "Let Scoop update it: leave WinWatch updates > Check automatically off, and exit WinWatch from its tray icon before 'scoop update winwatch'."
+  ],
+  "architecture": {
+    "64bit": {
+      "url": "https://winwatch.app/downloads/v0.32.3/MeviseWinWatch-standalone.exe#/MeviseWinWatch.exe",
+      "hash": "79ec27fab79f4e18ddfa1a5580f4bd9aeddbb5e87d5a0e9d8af1528f6da0832c"
     }
+  },
+  "bin": "MeviseWinWatch.exe",
+  "shortcuts": [
+    [
+      "MeviseWinWatch.exe",
+      "Mevise WinWatch",
+      "--dashboard"
+    ]
+  ],
+  "post_uninstall": [
+    "# Remove Start with Windows when it points into this install. An update keeps it.",
+    "if ($cmd -eq 'uninstall') {",
+    "    $run = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+    "    $value = (Get-ItemProperty -Path $run -ErrorAction SilentlyContinue).MeviseWinWatch",
+    "    if ($value -and $value.Trim('\"').StartsWith(\"$(Split-Path $dir)\\\", [StringComparison]::OrdinalIgnoreCase)) {",
+    "        Remove-ItemProperty -Path $run -Name 'MeviseWinWatch'",
+    "    }",
+    "}"
+  ],
+  "checkver": {
+    "url": "https://winwatch.app/downloads/latest.ps1",
+    "regex": "\"Version\":\"([\\d.]+)\""
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://winwatch.app/downloads/v$version/MeviseWinWatch-standalone.exe#/MeviseWinWatch.exe"
+      }
+    }
+  }
 }
